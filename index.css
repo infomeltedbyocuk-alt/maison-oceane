@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600;1,6..96,700&family=Jost:wght@300;400;500;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bodoni Moda', Georgia, serif;
+  --font-sans: 'Jost', system-ui, sans-serif;
+
+  --color-ivory:       #F5F2EE;
+  --color-ivory-warm:  #EDE8E1;
+  --color-white:       #FDFCFA;
+  --color-taupe:       #524738;
+  --color-taupe-mid:   #7B6954;
+  --color-taupe-pale:  #E0D9D0;
+  --color-stone:       #C8C0B6;
+  --color-gold:        #C4A882;
+  --color-dark:        #1E1915;
+  --color-muted:       #9A8F85;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F2EE;
+  color: #1E1915;
+  font-family: 'Jost', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #524738;
+  color: #F5F2EE;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F2EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8C0B6;
+}
+
+/* --- Marquee --- */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-left 32s linear infinite;
+}
+
+/* --- Fade up on scroll --- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.22s; }
+.fade-up-d3 { animation-delay: 0.36s; }
+.fade-up-d4 { animation-delay: 0.5s; }
+
+/* --- Image zoom on hover (applied to containers) --- */
+.img-zoom img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* --- Underline animation for nav links --- */
+.nav-link {
+  position: relative;
+  text-decoration: none;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  right: 50%;
+  height: 1px;
+  background: #524738;
+  transition: left 0.3s ease, right 0.3s ease;
+}
+.nav-link:hover::after {
+  left: 0;
+  right: 0;
+}
+
+/* --- Button fill animation --- */
+.btn-taupe {
+  position: relative;
+  overflow: hidden;
+  background: #524738;
+  color: #F5F2EE;
+  transition: color 0.35s ease;
+}
+.btn-taupe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1E1915;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-taupe:hover::before {
+  transform: translateY(0);
+}
+.btn-taupe span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #524738;
+  color: #524738;
+  background: transparent;
+  transition: color 0.35s ease;
+}
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #524738;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-outline:hover {
+  color: #F5F2EE;
+}
+.btn-outline::before:hover {
+  transform: translateY(0);
+}
+.btn-outline:hover::before {
+  transform: translateY(0);
+}
+.btn-outline span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Thin horizontal rule */
+.rule {
+  border: none;
+  border-top: 1px solid #E0D9D0;
+}
