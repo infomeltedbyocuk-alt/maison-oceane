@@ -1,0 +1,12 @@
+{
+  "title": "Maison Océane |Luxury Hair Extensions & Professional Hair Services",
+  "description": "Discover Maison Océane's premium hair extensions, professional styling services and luxury hair essentials, created for a personalised hair experience.",
+  "language": "en",
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
