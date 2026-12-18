@@ -1,20 +1,29 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,600;1,6..96,700&family=Jost:wght@300;400;500;600&display=swap');
 @import 'tailwindcss';
+
+/* MAISON OCÉANE — BRAND IDENTITY 2027 */
 
 @theme {
   --font-display: 'Bodoni Moda', Georgia, serif;
   --font-sans: 'Jost', system-ui, sans-serif;
 
-  --color-ivory:       #F5F2EE;
-  --color-ivory-warm:  #EDE8E1;
+  --color-ivory:       #F8F3EF;
+  --color-ivory-warm:  #EDE2D6;
   --color-white:       #FDFCFA;
-  --color-taupe:       #524738;
-  --color-taupe-mid:   #7B6954;
-  --color-taupe-pale:  #E0D9D0;
-  --color-stone:       #C8C0B6;
-  --color-gold:        #C4A882;
-  --color-dark:        #1E1915;
-  --color-muted:       #9A8F85;
+
+  --color-chocolate:   #32190F;
+  --color-espresso:    #442F21;
+  --color-champagne:   #E4C9B1;
+  --color-nude:        #EDE2D6;
+
+  --color-taupe:       #32190F;
+  --color-taupe-mid:   #705744;
+  --color-taupe-pale:  #DDCFC1;
+  --color-stone:       #C8B5A4;
+  --color-gold:        #B58B67;
+  --color-dark:        #281910;
+  --color-muted:       #75665B;
 }
 
 *,
@@ -28,64 +37,84 @@ html {
 }
 
 body {
-  background-color: #F5F2EE;
-  color: #1E1915;
+  margin: 0;
+  background-color: #F8F3EF;
+  color: #281910;
   font-family: 'Jost', system-ui, sans-serif;
-  font-weight: 300;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: #524738;
-  color: #F5F2EE;
+  background: #32190F;
+  color: #F8F3EF;
 }
+
+/* Scrollbar */
 
 ::-webkit-scrollbar {
   width: 4px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #F5F2EE;
-}
-::-webkit-scrollbar-thumb {
-  background: #C8C0B6;
+  background: #F8F3EF;
 }
 
-/* --- Marquee --- */
+::-webkit-scrollbar-thumb {
+  background: #C8B5A4;
+}
+
+/* Marquee */
+
 @keyframes marquee-left {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
+
 .animate-marquee {
   animation: marquee-left 32s linear infinite;
 }
 
-/* --- Fade up on scroll --- */
+/* Fade up on scroll */
+
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 .fade-up {
   animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
 .fade-up-d1 { animation-delay: 0.1s; }
 .fade-up-d2 { animation-delay: 0.22s; }
 .fade-up-d3 { animation-delay: 0.36s; }
 .fade-up-d4 { animation-delay: 0.5s; }
 
-/* --- Image zoom on hover (applied to containers) --- */
+/* Image zoom on hover */
+
 .img-zoom img {
   transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .img-zoom:hover img {
   transform: scale(1.04);
 }
 
-/* --- Underline animation for nav links --- */
+/* Navigation links */
+
 .nav-link {
   position: relative;
   text-decoration: none;
 }
+
 .nav-link::after {
   content: '';
   position: absolute;
@@ -93,70 +122,113 @@ body {
   left: 50%;
   right: 50%;
   height: 1px;
-  background: #524738;
+  background: currentColor;
   transition: left 0.3s ease, right 0.3s ease;
 }
+
 .nav-link:hover::after {
   left: 0;
   right: 0;
 }
 
-/* --- Button fill animation --- */
+/* Signature chocolate buttons */
+
 .btn-taupe {
   position: relative;
   overflow: hidden;
-  background: #524738;
-  color: #F5F2EE;
+  isolation: isolate;
+  background: #32190F;
+  color: #F8F3EF;
   transition: color 0.35s ease;
 }
+
 .btn-taupe::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #1E1915;
+  z-index: -1;
+  background: #442F21;
   transform: translateY(100%);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .btn-taupe:hover::before {
   transform: translateY(0);
 }
+
 .btn-taupe span {
   position: relative;
   z-index: 1;
 }
 
+/* Outline buttons */
+
 .btn-outline {
   position: relative;
   overflow: hidden;
-  border: 1px solid #524738;
-  color: #524738;
+  isolation: isolate;
+  border: 1px solid #32190F;
+  color: #32190F;
   background: transparent;
   transition: color 0.35s ease;
 }
+
 .btn-outline::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #524738;
+  z-index: -1;
+  background: #32190F;
   transform: translateY(100%);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .btn-outline:hover {
-  color: #F5F2EE;
+  color: #F8F3EF;
 }
-.btn-outline::before:hover {
-  transform: translateY(0);
-}
+
 .btn-outline:hover::before {
   transform: translateY(0);
 }
+
 .btn-outline span {
   position: relative;
   z-index: 1;
 }
 
-/* Thin horizontal rule */
+/* Horizontal dividers */
+
 .rule {
   border: none;
-  border-top: 1px solid #E0D9D0;
+  border-top: 1px solid #DDCFC1;
 }
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid #B58B67;
+  outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .fade-up {
+    animation: none;
+  }
+
+  .img-zoom img,
+  .nav-link::after,
+  .btn-taupe::before,
+  .btn-outline::before {
+    transition: none;
+  }
+}
+
+
+
